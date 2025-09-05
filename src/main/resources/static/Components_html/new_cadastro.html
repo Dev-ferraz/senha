@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/Components_style_css/style.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="/Components_Js/conexao.js" defer></script>
+
+    <title>Pagina API_NewCadastro</title>
+
+</head>
+<body>
+    <div class="logo-cadastro">
+        <img src="/Components_imgs_site/logo.mania_a3d.svg" alt="Logo da empresa" class="logo-img-cadastro" data-aos="zoom-in-down" />
+    </div>
+    
+    <div class="box-new" data-aos="fade-down">
+
+        <div class="stylenNome" data-aos="zoom-out">
+            <h1>CADASTRO DE USUÁRIO</h1>
+        </div>
+
+        <!-- Aqui foi adicionada a classe cadastro-form -->
+        <form action="" class="cadastro-form">
+            <label for="nome"></label>
+            <input type="text" id="nome" class="nome" name="nome" placeholder="Nome:" required />
+
+            <label for="login"></label>
+            <input type="text" id="login" class="login" name="login" placeholder="Login:" required />
+            
+
+           <label for="senha"></label>
+           <input type="password" id="senha" class="senha" name="senha" placeholder="Senha:" required />
+           <span id="toggleSenha" class="toggle-senha">
+           <i class="bi bi-eye-fill"></i> <!-- olho aberto inicial -->
+           <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+           </span>
+           
+
+            <label for="email"></label>
+            <input type="email" id="email" class="email" name="email" placeholder="Email:" required />
+        
+            <button type="button" class="sou-cadastrado" onclick="window.location.href='/Components_html/login.html'">Já tenho cadastro!</button>
+
+            <button type="button" class="verificao-cadastrado" onclick="window.location.href='/Components_html/verificarCadastro.html'">Verificar Cadastro!</button>
+
+            <button type="submit" class="botao-cadastrar">Efetuar Cadastrar</button>
+        </form>
+
+    </div>
+
+    <!------- Biblioteca JS ------->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- inicializas e configurações universais -->
+    <script>
+        AOS.init({
+            duration: 2000, 
+            disable: 'mobile'
+        });
+    </script>
+
+</body>
+</html>

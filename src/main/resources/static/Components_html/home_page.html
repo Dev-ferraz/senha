@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Página API_Workspace</title>
+    
+    <link rel="stylesheet" href="/Components_style_css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- Script principal -->
+    <script src="/Components_Js/home_page.js" defer></script>
+</head>
+<body>
+
+<!-- Cabeçalho fixo no topo -->
+<div class="sticky-header">
+    <div class="header-container">
+      <img src="/Components_imgs_site/logo.escrita.svg" alt="Logo da empresa" class="logo-escrita">
+      
+      <span class="logout-icon-wrapper" onclick="logout()" title="Sair">
+        <svg class="logout-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" 
+             stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
+        </svg>
+      </span>
+    </div>
+</div>
+
+
+<script>
+    function logout() {
+        localStorage.removeItem("token"); // Remove o token
+        window.location.href = "/Components_html/login.html"; // Redireciona para login
+    }
+
+    // ✅ Botão Administrativo
+  document.addEventListener("DOMContentLoaded", function () {
+    const btnAdministrativo = document.getElementById("btnAdministrativo");
+
+    if (btnAdministrativo) {
+        btnAdministrativo.addEventListener("click", function () {
+            const senha = prompt("Digite a senha para acessar o Administrativo:");
+
+            if (senha === null) {
+                // Caso o usuário cancele o prompt
+                alert("Você cancelou o acesso.");
+                return;
+            }
+
+            if (senha === "admin123") {
+                // Senha correta
+                window.location.href = "http://localhost:8080/Components_html/administracao.html";
+            } else {
+                // Senha incorreta
+                alert("Senha incorreta! Acesso negado.");
+            }
+        });
+    }
+
+    // ✅ Botão Caixa
+    const btnCaixa = document.getElementById('btnCaixa');
+    if (btnCaixa) {
+        btnCaixa.addEventListener('click', function() {
+            window.location.href = 'http://localhost:8080/Components_html/caixa.html';
+        });
+    }
+
+    // ✅ Botão Cadastro de Produtos
+    const btnCadastroProdutos = document.getElementById('btnCadastroProdutos');
+    if (btnCadastroProdutos) {
+        btnCadastroProdutos.addEventListener('click', function() {
+            window.location.href = 'http://localhost:8080/Components_html/cadastro_produtos.html';
+        });
+    }
+
+    // ✅ Botão Projetos em andamento
+    const btnProjetos = document.getElementById('btnProjetos');
+    if (btnProjetos) {
+        btnProjetos.addEventListener('click', function() {
+            window.location.href = 'http://localhost:8080/Components_html/projetos_andamento.html';
+        });
+    }
+
+    // ✅ Botão Pedidos de Clientes
+    const btnPedidosClientes = document.getElementById('btnPedidosClientes');
+    if (btnPedidosClientes) {
+        btnPedidosClientes.addEventListener('click', function() {
+            window.location.href = 'http://localhost:8080/Components_html/pedidos_clientes.html';
+        });
+    }
+
+    // ✅ Novo botão: Site de Venda
+    const btnSiteVenda = document.getElementById('btnSiteVenda');
+    if (btnSiteVenda) {
+        btnSiteVenda.addEventListener('click', function() {
+            window.location.href = 'http://localhost:8080/Components_html/site_venda.html';
+        });
+    }
+});
+</script>
+
+<h5 class="workspace-button">Workspace</h5>
+
+<!-- Contêiner para a logo -->
+<div class="logo-container-minha">
+    <div class="border-logo">
+        <div class="box-logo" data-aos="fade-down" data-aos-duration="2000">
+            <div class="logo-container">
+                <img src="/Components_imgs_site/logo.mania_a3d.svg" alt="Logo da empresa" class="logo-img">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Área Administrativa -->
+<div class="admin-container-wrapper">
+    <div class="border-container">
+        <h4>ADMINISTRATIVO</h4>
+        <div class="box-logo-02" data-aos="fade-down">
+            <div class="stylenNome" data-aos="flip-right">
+
+                <button id="btnCadastroProdutos" class="btn-entrada">Cadastro de Produtos</button>
+                <button id="btnCaixa" class="btn-entrada">Caixa</button>
+                <button id="btnProjetos" class="btn-entrada">Projetos em andamento</button>
+                <button id="btnPedidosClientes" class="btn-entrada">Pedidos de clientes</button>
+                <button id="btnSiteVenda" class="btn-entrada">Site de venda</button>
+                <button id="btnAdministrativo" class="btn-entrada">Administrativo</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Biblioteca JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Inicialização do AOS -->
+<script>
+    AOS.init({
+        duration: 2000,
+        disable: 'mobile'
+    });
+</script>
+
+</body>
+</html>

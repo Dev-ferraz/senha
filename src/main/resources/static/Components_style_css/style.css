@@ -1,0 +1,3068 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-block-size: 100vh;
+    flex-direction: column;
+
+}
+
+
+/* Pagina LOGIN--------
+-------------------------------------------------------------------------------------------------------------*/
+
+.logo-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 2px auto;
+    padding: 7px;
+    margin-block-start: -100px; /* Move o botão para cima */
+    position: relative;
+    top: 60px; /* Move para cima */
+    left: 14px; /* Move para a direita */ 
+}
+
+.logo-login img {
+    max-inline-size: 195px; 
+    block-size: auto;
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    
+}
+
+.box-01 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85CC7A;
+    padding: 3rem;
+    border-radius: 2rem;
+    margin-block-end: 2rem;
+    margin-top: 5rem; /* Move o botão para baixo */
+    position: relative;
+    top: -10px; /* Move para cima */
+    left: 6px; /* Move para a direita */
+    
+    /* Aumenta a altura */
+    min-height: 440px; /* altura mínima */
+    /* ou height: 500px; para altura fixa */
+}
+
+h2 {
+    color:  black;
+    font-family: 'Pacifico', cursive;
+    font-weight: 300;
+    margin-block-end: 0.4rem;
+    font-size: 1.3rem;
+  
+}
+
+.novo-cadastro{
+    background: none;
+    border: none;
+    color: black;
+    font-size: 14px;
+    font-family: 'Pacifico', cursive;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    margin-top: 1rem; /* Move o botão para baixo */
+    margin-block-start: -10px; /* Move o botão para cima */
+    position: relative;
+    left: 5px;
+    top: 4px;
+}
+
+.novo-cadastro:hover {
+    color: white; /* Muda a cor ao passar o mouse */
+    background: none; /* Garante que o fundo não apareça */
+    border: none; /* Garante que não há borda durante o hover */
+}
+
+.novo-cadastro {
+    align-self: flex-start; /* Alinha à esquerda dentro do container flex */
+    margin-block-end: 0.5rem; /* Ajusta o espaço abaixo do botão */
+}
+
+
+.recuperacao-senha {
+    background: none;
+    border: none;
+    color: black;
+    font-size: 14px;
+    font-family: 'Pacifico', cursive;
+    cursor: pointer;
+    padding: 0;
+    text-align: right;
+    margin-left: auto; /* Move para a direita */
+    display: block;
+    margin-block-start: -55px; /* Move o botão para cima */
+    position: relative;
+    left: -4px;
+    top: 4px;
+
+    
+}
+
+.recuperacao-senha:hover {
+     background-color: #85CC7A;
+    color: white; /* Muda a cor ao passar o mouse */
+    background: none; /* Garante que o fundo não apareça */
+    border: none; /* Garante que não há borda durante o hover */
+}
+.recuperacao-senha{
+    align-self: flex-start; /* Alinha à esquerda dentro do container flex */
+    margin-block-end: 0.5rem; 
+}
+
+
+/* Campos login e senha - fundo preto inicialmente */
+input.login,
+input.senha {
+  inline-size: 22rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem; /* tamanho inicial */
+  background-color: #000000;
+  color: white;
+  border: 1px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 0.8rem;
+}
+
+/* Placeholder */
+input.login::placeholder,
+input.senha::placeholder {
+  font-size: 0.9rem;
+  color: #868686;
+  font-family: 'Pacifico', cursive;
+}
+
+/* Quando o campo tem texto digitado */
+input.login:not(:placeholder-shown),
+input.senha:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem; /* aumenta tamanho do texto ao digitar */
+  border-color: #333;
+}
+
+/* Hover */
+input.login:hover,
+input.senha:hover {
+  background-color: #bbb;
+  color: black;
+  border-color: #000000;
+}
+
+/* Focus */
+input.login:focus,
+input.senha:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem;
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+
+.cadastrar-entrar {
+  width: 100%;
+  max-width: 220px;
+  padding: 12px;
+  font-family: 'Pacifico', cursive;
+  font-size: 14px;                  /* Igual à botao-cadastrar */
+  font-weight: 500;
+  background-color: black;          /* Cor inicial preta */
+  color: white;                     /* Texto branco */
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.4px rgb(255, 255, 255);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin: 1rem auto 0 auto;        /* Centraliza no container */
+  display: block;
+  position: relative;
+  top: -1px;
+  padding-top: 9px; /* empurra o texto para baixo */
+  padding-bottom: 10px; /* opcional, para equilibrar */                      
+}
+
+/* Hover */
+.cadastrar-entrar:hover {
+  background-color: white;          /* Branco ao passar o mouse */
+  color: black;                     /* Texto preto ao passar o mouse */
+  box-shadow: 0 0 0 2px black;
+}
+
+/* Focus (acessibilidade) */
+.cadastrar-entrar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+
+
+
+/* Toggle ícone senha login -----------------------*/
+
+.senha-login {
+  inline-size: 22rem; /* mesmo tamanho do input */
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  padding-inline-end: 2.5rem; /* espaço para o ícone à direita */
+  font-size: 0.9rem;
+  font-family: 'Pacifico', cursive;
+  background-color: #000;
+  color: white;
+  border: 1px solid #000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+/* Placeholder */
+.senha-login::placeholder {
+  color: #868686;
+}
+
+/* Quando o campo tem texto digitado */
+.senha-login:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem;
+  border-color: #333;
+}
+
+/* Hover */
+.senha-login:hover {
+  background-color: #bbb;
+  color: black;
+  border-color: #000;
+}
+
+/* Focus */
+.senha-login:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem;
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Ícone toggle senha login */
+.toggle-senha-login {
+ position: absolute;
+  right: 60px;
+  top: 55.6%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1rem;
+  color: #868686;
+  transition: color 0.3s ease;
+}
+
+/* Hover no ícone */
+.toggle-senha-login:hover {
+  color: #000; /* muda a cor do olho ao passar o mouse */
+}
+
+
+
+/* New cadastro Usuario -----------------
+---------------------------------------------------------------------------------*/
+/* Título */
+
+
+/* Imagem e container principal */
+.image-container {
+  position: relative;
+  text-align: center;
+  margin-block-end: 15rem;
+  
+}
+
+.logo-img-cadastro {
+ 
+  max-width: 200px;
+  margin-top: 3rem;
+  position: relative;
+  top: -35px;
+  left: 17px;
+}
+
+
+.logo img {
+  max-inline-size: 239px;
+  block-size: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.box-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #85cc7a;
+  padding: 1rem 3rem;     /* Reduz altura (top/bottom) e largura (left/right) */
+  border-radius: 2rem;
+  margin-block-end: 2rem;
+  margin-top: 1rem;
+  margin-bottom: -15px;
+  position: relative;
+  top: -37px;
+  left: 6px;
+  height: 555px; /* altura fixa */
+ 
+}
+
+
+.stylenNome h1 {
+  font-family: 'Pacifico', cursive;
+  font-weight: 300;
+  font-size: 1.2rem;
+  color: #000000;                /* Verde escuro para contraste */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  position: relative;
+  top: 15px;
+}
+
+/* Formulário */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-block-end: 0.5rem;
+}
+
+/* Estilo base - fundo preto e texto branco inicialmente */
+input.login,
+input.senha,
+input.nome,
+input.email {
+  inline-size: 22rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem; /* tamanho inicial */
+  font-family: 'Pacifico', cursive;
+  background-color: #000000;
+  color: white;
+  border: 1px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 0.8rem;
+  position: relative;
+  top: 5px;
+}
+
+
+
+/* Placeholder */
+input.login::placeholder,
+input.senha::placeholder,
+input.nome::placeholder,
+input.email::placeholder {
+  font-size: 0.9rem; /* tamanho do placeholder */
+  color: #868686;
+}
+
+/* Quando o campo tem texto digitado */
+input.login:not(:placeholder-shown),
+input.senha:not(:placeholder-shown),
+input.nome:not(:placeholder-shown),
+input.email:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem; /* tamanho maior ao digitar */
+  border-color: #333;
+}
+
+/* Hover */
+input.login:hover,
+input.senha:hover,
+input.nome:hover,
+input.email:hover {
+  background-color: #bbb;
+  color: black;
+  border-color: #000000;
+}
+
+/* Focus */
+input.login:focus,
+input.senha:focus,
+input.nome:focus,
+input.email:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem; /* mantém tamanho maior enquanto digita */
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Botões verificar */
+button {
+  inline-size: 9rem;
+  block-size: 2.3rem;
+  background-color: black;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-family: 'Pacifico', cursive;
+  margin-block-start: 0.8rem;
+  margin-block-end: 0.5rem;
+  
+  
+}
+button:hover {
+  
+  color: black;
+}
+
+/* Botão "Já tenho cadastro!" */
+.sou-cadastrado {
+  background: none;             /* sem cor de fundo */
+  border: none;                 /* sem borda */
+  color: black;                 /* cor do texto */
+  font-size: 14px;              /* tamanho da fonte */
+  font-family: 'Pacifico', cursive; /* mesma fonte do outro botão */
+  cursor: pointer;
+  padding: 0;                   /* sem padding */
+  position: relative;           /* para ajustes finos */
+  left: -109px;                  /* ajuste horizontal */
+  top: -12px;                   /* ajuste vertical */
+  transition: color 0.3s ease;  /* efeito suave no hover */
+  
+}
+.sou-cadastrado:hover {
+  color: white;
+}
+
+/* Estilo visual do botão */
+.verificao-cadastrado {
+  background: none;
+  border: none;
+  color: black;
+  font-size: 14px;
+  font-family: 'Pacifico', cursive;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  left: 112px;
+  top: -79px;
+
+}
+.verificao-cadastrado:hover {
+  color: white;
+}
+
+.botao-cadastrar {
+  width: 100%;
+  max-width: 220px;
+  padding: 12px;
+  font-family: 'Pacifico', cursive;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: black;
+  color: white;
+  box-shadow: 0 0 0 1.4px rgb(255, 255, 255);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin: 1rem auto 0 auto; /* top, right/left, bottom */
+  display: block;
+  position: relative;
+  top: -80px;
+  padding-top: 9px; /* empurra o texto para baixo */
+  padding-bottom: 10px; /* opcional, para equilibrar */       
+}
+
+/* Hover */
+.botao-cadastrar:hover {
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 0 2px black;
+}
+
+/* Focus (acessibilidade ao usar teclado) */
+.botao-cadastrar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Campo senha ------------*/
+
+/* Ícone toggle */
+#toggleSenha {
+  position: absolute;
+  right: 60px;
+  top: 51%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1rem;
+  color: #868686;
+  transition: color 0.3s ease;
+  
+}
+
+/* Hover no ícone */
+#toggleSenha:hover {
+  color: #000;
+}
+
+
+/* verificarCadastro-------------------------------------------------------------------------------------------
+------------------------------*/
+
+/* Logo da tela de verificação */
+.logo-verificação img {
+  max-inline-size: 200px;
+  block-size: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  top: -10px;
+  left: 15px;
+}
+
+/* Logo cadiado*/
+.logo-cadeado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: -50px;
+  left: 2px;
+}
+
+.logo-cadeado .logo {
+  max-width: 49px;
+  height: auto;
+}
+
+
+/* Container da verificação */
+.box-verificação {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #85CC7A;
+  padding: 6rem 8rem;     /* Reduz altura (top/bottom) e largura (left/right) */
+  border-radius: 2rem;
+  margin-block-end: 2rem;
+  margin-top: 0.5rem;
+  position: relative;
+  top: -5px;
+  width: 33%;
+  max-width: 600px;
+  margin-bottom: -18px;
+  height: 455px;
+}
+
+.stylenNome {
+  margin-bottom: 2.3rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* Estilo do campo */
+.input-codigo-verificacao {
+  inline-size: 10rem;
+  block-size: 3.2rem;
+  border-radius: 0.3rem;
+  padding-inline-start: 0.6rem;
+  background-color: #ffffff;
+  border: 2px solid #000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 0.8rem;
+  position: relative;
+  top: -60px;
+
+  /* Texto digitado */
+  font-size: 2.4rem;  
+  font-family: 'Pacifico', cursive;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+}
+
+/* Placeholder */
+.input-codigo-verificacao::placeholder {
+  font-size: 12.5px;
+  font-weight: normal;
+  color: #868686;
+  position: relative;
+  left: 5.1px;
+}
+
+/* Hover */
+.input-codigo-verificacao:hover {
+  background-color: #bbb;
+  border-color: #000000;
+}
+
+/* Focus */
+.input-codigo-verificacao:focus {
+  background-color: #fff;
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Mantém branco se tiver conteúdo */
+.input-codigo-verificacao:not(:placeholder-shown) {
+  background-color: #fff;
+  border-color: #000000;
+}
+
+
+/* Botão de validar */
+.botao-validar {
+  width: 300%;
+  max-width: 220px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 500;
+  background-color: black;
+  color: white;
+  box-shadow: 0 0 0 1.4px rgb(255, 255, 255);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 1.5rem auto 0; /* Centraliza automaticamente */
+  display: block;
+  position: relative;
+  top: -25px;
+  left: -25px;
+}
+
+.botao-validar {
+  padding-top: 9px; /* empurra o texto para baixo */
+  padding-bottom: 10px; /* opcional, para equilibrar */       
+}
+
+
+/* Hover */
+.botao-validar:hover {
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 0 2px black, 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-2px); /* leve efeito de “subida” */
+}
+
+/* Focus (acessibilidade) */
+.botao-validar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Ativo (clicando) */
+.botao-validar:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+
+h6 {
+    color:  black;
+    /*font-family: 'Merriweather', serif;*/
+    font-family: 'Pacifico', cursive;
+    font-weight: 300;
+    margin-block-end: 0.4rem;
+    font-size: 21px;
+    position: relative;
+    top: -55px;
+    left: -49px;
+    width: 150%;
+  
+}
+
+/* Botão ja tenho cadastro*/
+
+.cadastrado-verificao {
+  background: none;
+  border: none;
+  color: black;
+  font-size: 14px;
+  font-family: 'Pacifico', cursive;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  left: 3px;
+  top: -128px;
+  transition: color 0.3s ease;
+}
+
+/* Hover */
+.cadastrado-verificao:hover {
+  color: white;
+}
+
+
+/* Pagina Redefinir senha INSERI EMAIL ----------------------
+-------------------------------*/
+
+/* === Logo === */
+.logo-reset-senha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto;
+  padding: 7px;
+  margin-block-start: -100px;
+  position: relative;
+  top: 75px;
+  left: 14px;
+}
+
+.logo-img-reset-senha {
+  max-inline-size: 200px;
+  block-size: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* === Logo  Email=== */
+.logo-email {
+ 
+  display: flex;
+  justify-content: center;  /* Centraliza na horizontal */
+  align-items: center;      /* Centraliza na vertical */
+  margin: 1rem auto;        /* Centraliza o bloco se tiver largura definida */
+
+  position: relative;
+  top: 20px; /* ajuste para centralizar verticalmente */
+  left: -7px;
+}
+.logo-email {
+  display: block;
+  margin: 1rem auto;
+}
+
+.logo-img-email {
+  max-width: 87px;
+  height: auto;
+}
+
+
+/* === Container principal === */
+.reset-box-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #85CC7A;
+  padding: 3rem;
+  border-radius: 2rem;
+  margin-block-end: 2rem;
+  margin-top: 5rem;
+  position: relative;
+  top: 3px;
+  left: 6px;
+  height: 448px;
+  width: 95%;
+  max-width: 450px;
+}
+
+/* === Título === */
+.reset-title h1 {
+  color: black;
+  font-family: 'Pacifico', cursive;
+  font-weight: 300;
+  margin-block-end: 0.4rem;
+  font-size: 1.3rem;
+  position: relative;
+  top: 13px;
+}
+
+/* === Formulário === */
+.reset-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* === Label === */
+.reset-label {
+  align-self: flex-start;
+  font-size: 14px;
+  color: black;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+
+/* === Input de email === */
+.reset-input {
+  inline-size: 14rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem; /* tamanho do placeholder */
+  font-family: 'Pacifico', cursive;
+  background-color: #000000;
+  color: black;       /* texto digitado ficará preto */
+  border: 0.9px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 0.8rem;
+  position: relative;
+  top: 40px;
+}
+
+/* Placeholder */
+.reset-input::placeholder {
+  font-size: 0.8rem; /* tamanho do placeholder */
+  color: #868686;
+  position: relative;
+  left: 8px;
+}
+
+/* Quando o campo tem texto digitado */
+.reset-input:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem; /* tamanho maior ao digitar */
+  border-color: #333;
+}
+
+/* Hover */
+.reset-input:hover {
+  background-color: #bbb;
+  border-color: #000000;
+}
+
+/* Focus */
+.reset-input:focus {
+  background-color: #fff;
+  border-color: #333;
+  font-size: 1.1rem;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.reset-button {
+  width: 100%;                        /* Mantém tamanho padrão */
+  max-width: 220px;                   /* Igual à botao-cadastrar */
+  padding: 12px;
+  font-family: 'Pacifico', cursive;
+  font-size: 14px;                     /* Igual à botao-cadastrar */
+  font-weight: 500;
+  background-color: black;             /* Cor inicial preta */
+  color: white; 
+  box-shadow: 0 0 0 1.4px rgb(255, 255, 255);                     
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin: 1rem auto 0 auto;           /* Centraliza */
+  display: block;
+  position: relative;
+  top: -70px;  
+  left: 7px;
+  padding-top: 9px; /* empurra o texto para baixo */
+  padding-bottom: 10px; /* opcional, para equilibrar */       
+ 
+}
+                          
+
+/* Hover */
+.reset-button:hover {
+  background-color: white;             /* Branco ao passar o mouse */
+  color: black;                        /* Texto preto ao passar o mouse */
+  box-shadow: 0 0 0 2px black;
+}
+
+/* Focus (acessibilidade) */
+.reset-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+
+.sou-cadastrado-redefinir-senha {
+    background: none;
+    border: none;
+    color: rgb(0, 0, 0);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    text-align: center;
+    display: block;
+    margin: 70px auto 0 auto; /* Centraliza horizontalmente e aplica espaçamento superior */
+    position: relative;
+    top: -62px;
+    left: 5px;
+}
+
+.sou-cadastrado-redefinir-senha:hover {
+    color: white;
+    border: none;
+}
+
+
+
+/* Pagina Redefinir Nova senha ----------------------
+-------------------------------*/
+
+/* === Logo === */
+.logo-cadastro-nova {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto;
+  padding: 7px;
+  margin-block-start: -100px;
+  position: relative;
+  top: 85px;
+  left: 14px;
+}
+
+.logo-img-cadastro-nova {
+  max-inline-size: 200px;
+  block-size: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* === Logo password 1 === */
+.logo-password-confirmar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 40px; /* mesma lógica do top da primeira logo */
+  left: -1px;
+}
+
+.logo-img-password-confirmar {
+  max-width: 26px;
+  height: auto;
+}
+
+
+/* === Logo password 2 === */
+.logo-password {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 77px;
+  left: -1px;
+  
+}
+
+.logo-img-password {
+  max-width: 26px;
+  height: auto;
+}
+
+
+/* === Logo escrita 3  === */
+.logo-escrita-nova {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 165px;
+  left: 0px;
+}
+
+.logo-img-escrita-nova {
+  max-width: 102px;
+  height: auto;
+}
+
+
+/* === Botão de envio === */
+.botao-cadastrar-novo {
+  width: 99%;
+  max-width: 220px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 500;
+  background-color: black;
+  color: white;
+  box-shadow: 0 0 0 1.4px rgb(255, 255, 255);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin: 1rem auto 0 auto;
+  display: block;
+  position: relative;
+  top: 10px;
+  left: 2px;
+  padding-top: 9px; /* empurra o texto para baixo */
+  padding-bottom: 10px; /* opcional, para equilibrar */       
+}
+
+.botao-cadastrar-novo:hover {
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 0 2px black;
+}
+
+.botao-cadastrar-novo:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+
+.input-email-novo {
+  inline-size: 17rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem; /* tamanho do placeholder */
+  font-family: 'Pacifico', cursive;
+  background-color: #000000;
+  color: black;       /* texto digitado ficará preto */
+  border: 1px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 2.1rem; /* aumentei de 0.8rem para 1.5rem */
+  position: relative;
+  top: -42px;
+}
+
+/* Placeholder */
+.input-email-novo::placeholder {
+  font-size: 0.9rem;
+  color: #868686;
+}
+
+/* Quando o campo tem texto digitado */
+.input-email-novo:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem; /* aumenta tamanho do texto ao digitar */
+  border-color: #333;
+}
+
+/* Hover */
+.input-email-novo:hover {
+  background-color: #bbb;
+  border-color: #000000;
+}
+
+/* Focus */
+.input-email-novo:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem;
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* === Container principal === */
+.box-new-nova {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #85CC7A;
+  padding: 3rem;
+  border-radius: 2rem;
+  margin-block-end: 2rem;
+  margin-top: 5rem;
+  position: relative;
+  top: 12px;
+  left: 6px;
+  height: 480px;
+  width: 94%;
+  max-width: 450px;
+  
+}
+
+/* === Título === */
+.stylenNome-nova h1 {
+  color: black;
+  font-family: 'Pacifico', cursive;
+  font-weight: 300;
+  margin-block-end: 0.4rem;
+  font-size: 1.1rem;
+  position: relative;
+  top: 8px;
+}
+
+/* === Formulário === */
+#form-redefinir-senha-nova {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* === Label === */
+label {
+  align-self: flex-start;
+  font-size: 14px;
+  color: black;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+
+
+/* Toggle de senha (Nova e Confirmar) */
+.toggle-senha {
+  position: absolute;
+  right: 100px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1rem;
+  color: #868686;
+  transition: color 0.3s ease;
+}
+
+/* Hover no ícone */
+.toggle-senha:hover {
+  color: #000;
+}
+
+/* Ajuste específico se quiser diferenciar os campos verticalmente */
+.input-senha-container:nth-child(1) .toggle-senha {
+  top: 35.6%; /* Nova senha */
+}
+
+.input-senha-container:nth-child(2) .toggle-senha {
+  top: 52%; /* Confirmar senha */
+}
+
+
+
+
+/* Pagina de sucesso--------------------------------------------------------------
+-------------------------------*/
+
+
+/* Logo 1 */
+.logo-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 2px auto;
+    padding: 7px;
+    margin-block-start: -100px; /* Move o botão para cima */
+    position: relative;
+    top: 115px; /* Move para cima */
+    left: 10px; /* Move para a direita */ 
+    
+}
+
+.logo-sucesso img {
+    max-width: 240px; /* Reduz largura */
+    height: auto;    /* Mantém proporção */
+}
+
+
+.logo-img-sucesso {
+    max-inline-size: 217px;
+    block-size: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo 2 */
+/* Container da logo escrita - Dinossauro */
+.logo-escrita-dinossauro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 7px;
+    position: relative;
+    top: -35px; /* Move para cima */
+    left: 5px; 
+}
+
+/* Imagem da logo escrita - Dinossauro */
+.logo-img-escrita-dinossauro {
+    max-width: 61px; /* Ajusta o tamanho */
+    height: auto;     /* Mantém proporção */
+}
+
+
+
+.box-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza verticalmente o conteúdo */
+    background-color: #85CC7A;
+    padding: 2rem; /* Menor espaçamento interno */
+    width: 100%; /* Ajusta largura proporcional à tela */
+    max-width:455px; /* Limite de largura */
+    height: 458px; /* Altura automática conforme o conteúdo */
+    border-radius: 2rem;
+    margin-block-end: 2rem;
+    margin-top: 5rem;
+    position: relative;
+    top: 50px;
+    left: 6px;
+}
+
+
+/* Título Escrita*/
+.titulo-sucesso h2 {
+    color: rgb(0, 0, 0);
+    font-family: 'Pacifico', cursive;
+    font-weight: 200px;
+    margin-block-end: 0.4rem;
+    font-size: 1.3rem;
+    position: relative;
+    top: -15px; /* Move para cima */
+    left: 20px; /* Move para a direita */ 
+}
+
+.centralizar {
+  display: block;      /* força a ficar em uma linha só */
+  text-align: center;  /* centraliza no h2 */
+   position: relative;
+  top: -7px; /* Move para cima */
+  left: -19px; /* Move para a direita */ 
+}
+
+
+.sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #85CC7A;
+    padding: 8rem 8rem;
+    border-radius: 1rem;
+    margin: 2rem auto;
+    border-color: #4CAF50;
+   outline: none;
+   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+   max-width: 400px;
+  text-align: center;
+  position: relative;
+  top: 15px; 
+}
+
+.sucesso h2 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 500;
+    color: #85CC7A;
+    font-size: 3rem;
+    margin: 0;
+    position: relative;
+    top: -40px; /* Move para cima */
+    
+}
+
+
+.botao-sucesso {
+    width: 100%;
+    max-width: 220px;                  /* Igual às outras */
+    padding: 12px;                     /* Igual às outras */
+    font-family: 'Pacifico', cursive; 
+    font-size: 14px;                   /* Igual às outras */
+    font-weight: 500;
+    background-color: black;           /* Cor inicial preta */
+    color: white; 
+    box-shadow: 0 0 0 1.4px rgb(255, 255, 255);                  
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    margin: 1rem auto 0 auto;         /* Centraliza */
+    display: block;
+    position: relative;
+    top: 8px;    
+    padding-top: 9px; /* empurra o texto para baixo */
+    padding-bottom: 10px; /* opcional, para equilibrar */                           
+}
+
+/* Hover */
+.botao-sucesso:hover {
+    background-color: white;   /* Branco ao passar o mouse */
+    color: black;              /* Texto preto ao passar o mouse */
+    box-shadow: 0 0 0 2px black; /* Borda preta igual aos outros */
+}
+
+
+/* Focus (acessibilidade) */
+.botao-sucesso:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4); /* Mantém foco suave */
+}
+
+
+
+
+
+
+/* home_page --------------------------------------------------------------
+-------------------------------*/
+
+/* Estilos para o Cabeçalho Fixo */
+.sticky-header {
+    background-color: #85CC7A;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+/* Container do cabeçalho */
+.header-container {
+    display: flex;
+    justify-content: space-between; /* Isso vai garantir que a logo fique à esquerda e o botão à direita */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 25px; /* Ajuste conforme necessário */
+}
+
+/* Estilos para a logo */
+.logo-img {
+    width: 50px; /* Ajuste o tamanho da logo conforme necessário */
+    position: relative; 
+    top: -40px; /* Move para cima */
+    left: 8px; 
+    position: relative;
+}
+
+.logo-escrita {
+    width: 120px; /* Ajuste o tamanho da logo conforme necessário */
+    position: relative; 
+    top: -1px; /* Move para cima */
+    left: -105px; 
+    position: relative;
+}
+
+/* Estilos para o botão de login */
+.logout-icon-wrapper {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    left: 79px;
+    top: 1.3px;
+  }
+  
+  .logout-icon-wrapper:hover {
+    background-color: #85CC7A;
+    transform: scale(1.06);
+  }
+  
+  /* Estilização do ícone padrão */
+  .logout-icon {
+    width: 35px;
+    height: 29px;
+    color: white;
+    transition: color 0.3s ease;
+  }
+  
+  /* Mudança de cor no ícone quando passa o mouse */
+  .logout-icon-wrapper:hover .logout-icon {
+    color: #000000; /* verde mais escuro, pode ajustar */
+  }
+  
+
+/* Estilizando a caixa que contém os botões */
+.box {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #85CC7A;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Título dentro da box */
+.stylenNome h3 {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Pacifico', cursive;
+    color: white;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+}
+
+/* Estilizando os botões */
+.btn-entrada {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    color: white;
+    background-color: blck;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Efeito de hover nos botões */
+.btn-entrada:hover {
+    background-color: white;
+    transform: scale(1.05);
+}
+
+/* Efeito de foco nos botões */
+.btn-entrada:focus {
+    outline: none;
+    border: 2px solid white;
+}
+
+/* Estilizando a animação AOS */
+[data-aos="flip-right"] {
+    animation: flipInRight 1s ease-in-out;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes flipInRight {
+    0% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .box {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .stylenNome h3 {
+        font-size: 20px;
+    }
+
+    .btn-entrada {
+        font-size: 14px;
+    }
+}
+
+/* Container principal para as divs da logo e conteúdo administrativo */
+.container {
+    display: flex;
+    justify-content: flex-start; /* Isso alinha tudo à esquerda */
+    padding: 20px;
+    margin-top: 60px; /* Ajusta o espaço para que o conteúdo não sobreponha o cabeçalho */
+}
+
+/* Estilos para o conteúdo administrativo (box) */
+.box {
+    position: relative;
+    background-color:#85CC7A; /* Definindo fundo branco para o box */
+    padding: 20px; /* Ajuste o preenchimento interno do box */
+    border-radius: 10px; /* Borda arredondada dentro do box */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave para o box */
+    margin-top: 60px;
+    
+}
+
+/* borda onde fica os botões */
+.border-container {
+    padding: 8px; /* Espaçamento entre a borda e o conteúdo */
+    border: 2px solid #85CC7A; /* Borda azul */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidade */
+    background-color: transparent; /* Torna o fundo transparente */
+    position: relative;
+    top: -75px; /* Move para baixo */
+    left: -465px; /* Move para a direita */
+    width: 80%; /* Reduz a largura para 80% do contêiner pai */
+    max-width: 450px; /* Limita a largura máxima a 450px */
+    height: 531px; /* Deixa a altura se ajustar ao conteúdo */
+    padding: 5rem; /* Ajusta o preenchimento para reduzir o espaço interno */
+    margin-bottom:2.1rem;
+    margin-top: -12rem;
+}
+
+.admin-container-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -8rem;
+    left: 20px; /* Move para a direita */
+    
+}
+
+h5 {
+    color: white;
+    font-size: 1rem;
+    margin-block-end: 0.4rem;
+    font-family: 'Pacifico', cursive;
+    margin-top: 2rem;  /* Ajusta a distância do topo */
+    position: relative;  /* Permite ajustar a posição em relação ao seu contêiner pai */
+    left: 26px;  /* Move o título 50px para a direita */
+    top: 11px; /* Move para baixo */
+}
+
+h4 {
+    color: white;
+    font-size: 1rem;
+    margin-block-end: 0.4rem;
+    font-family: 'Pacifico', cursive;
+    margin-top: -1rem;  /* Ajusta a distância do topo */
+    position: relative;  /* Permite ajustar a posição em relação ao seu contêiner pai */
+    left: 81px;  /* Move o título 50px para a direita */
+    top: -11px; /* Move para baixo */
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+nav ul li {
+    display: inline;
+}
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+nav ul li a:hover {
+    text-decoration: underline;
+}
+.login-button button {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.login-button button:hover {
+    background-color: #85CC7A;
+}
+/* Espaçamento para o conteúdo não ficar por trás do cabeçalho fixo */
+body {
+    padding-top: 80px; /* Ajuste de acordo com a altura do seu cabeçalho */
+}
+
+.workspace-button {
+    display: inline-block;
+    padding: 10px 20px;
+    color: white; /* Cor do texto */
+    font-size: 35px;
+    font-family: 'Pacifico', cursive;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none; /* Remove sublinhado */
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Animação suave para hover */
+    /* Mover para a direita */
+    margin-left: 450px; /* Adiciona 50px de margem à esquerda */
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px); /* Inicia a animação acima */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Finaliza a animação na posição original */
+    }
+}
+
+.box-logo {
+    background-color: transparent; /* Removendo a cor de fundo */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: none; /* Removendo a sombra se não for necessária */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Inicialmente invisível */
+    
+}
+
+/* Container principal para alinhar a logo e o conteúdo administrativo */
+.container {
+    display: flex;
+    justify-content: flex-start; /* Mantém tudo alinhado à esquerda */
+    padding: 20px;
+    margin-top: 20px; /* Espaço para evitar sobreposição com o cabeçalho */
+}
+
+/* Estilos para o box da logo */
+.logo-container-minha {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -8rem;
+    left: 25px; /* Move para a direita */
+}
+
+/* Borda ao redor da logo */
+.border-logo {
+    padding:20px; /* Espaçamento interno */
+    border: 2px solid #85CC7A; /* Cor da borda */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para efeito 3D */
+    background-color: transparent;
+    position: relative;
+    width: 580%;
+    max-width: 800px; /* Mantém a largura semelhante ao administrativo */
+    height: auto;
+    padding: 9.8rem;
+    top:134px; /* Move para baixo */
+    left: 225px; /* Move para a direita */
+    width: 80%; /* Reduz a largura para 80% do contêiner pai */
+
+}
+
+/* Remove qualquer fundo da caixa da logo */
+.box-logo {
+    background-color: transparent !important; /* Garante que a caixa da logo seja transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0; /* Remove espaçamento extra */
+    margin: 0;
+}
+
+/* Estilização da imagem da logo */
+.logo-container {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    height: 100%;            /* Ocupa toda a altura do container pai */
+    position: relative;
+    left: 18px; /* Move para a direita */
+    top: 10px; /* Move para baixo */
+  }
+  
+  .logo-container img {
+    width: 360px;
+    height: auto;
+  }
+  
+/* Estilos para o conteúdo administrativo */
+.admin-container-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -8rem;
+    left: 20px; /* Move para a direita */
+}
+
+/* Botões administrativos */
+.stylenNome {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-entrada {
+    background-color: #85CC7A;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-entrada:hover {
+    background-color: white;
+}
+
+
+.form-horizontal {
+    background-color: #85CC7A;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 900px;
+    margin: auto;
+  }
+  
+  .form-horizontal h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .linha-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    gap: 1rem;
+  }
+  
+  .linha-formulario label {
+    width: 150px;
+    font-weight: bold;
+    color: #000000;
+    font-size: 1rem;
+    text-align: right;
+  }
+  
+  .linha-formulario input,
+  .linha-formulario textarea {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    background-color: #000;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  
+  .linha-formulario textarea {
+    resize: vertical;
+    height: 80px;
+  }
+  
+  .form-horizontal button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .form-horizontal button:hover {
+    background-color: #ffffff;
+    color: #000;
+  }
+  
+/* Ajusta container de cima  */
+.card-cadastro-personalizado {
+  background-color: #85CC7A;
+  padding: -1rem;
+  border-radius: 20px;
+  width: 300%;                 /* corrige o estourar para fora */
+  max-width: 1320px;
+  margin: 90px auto 100px auto;
+  position: relative;
+  right: 170px;
+  margin-bottom: -10%;
+  margin-top: -2%;
+}
+
+
+
+
+
+/* ---------------------- CONTAINER baixo ---------------------- */
+
+/* Reset básico */
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+ font-family: 'Pacifico', cursive;
+  background-color: #000000;
+  padding: 2rem;
+}
+
+/* Estrutura principal */
+.bloco-logo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: -2rem;
+}
+
+.bloco-formulario {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Mover box com botão excluir */
+.cartao-cadastro {
+  background-color: #080808;
+  border-radius: 16px;
+  box-shadow: 0 1px 15px #85CC7A;
+  padding: 1rem;
+  margin-bottom: 20px;
+  margin-top: -20px;
+}
+
+/* Formulário de cadastro */
+.form-produto {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha-cadastro {
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #ccc;
+  
+}
+
+.linha-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* alinha os labels e inputs à esquerda */
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+  min-width: 200px;
+}
+
+.rotulo {
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-family: 'Pacifico', cursive;
+  width: 100%;
+  text-align: left; /* força alinhamento à esquerda */
+}
+
+/* Unificar entrada e textarea */
+.entrada,
+.entrada-texto {
+  width: 100%;
+  background-color: #121212;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  transition: border 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.entrada-texto {
+  resize: none; /* para manter o layout limpo */
+}
+
+/* Melhor ajuste da grid dos campos */
+.linha-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.entrada:focus,
+.entrada-texto:focus {
+  border-color: #4CAF50;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+}
+.entrada::placeholder,
+.entrada-texto::placeholder {
+  color: #cccccc; /* Cor suave pro placeholder */
+  font-style: normal; /* Estilo de dica */
+  opacity: 0.4; /* Leveza no visual */
+  font-size: 15px;
+}
+
+
+
+/* Botão cadastrar */
+.botoes-centro {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.botoes-cadastro-protudos {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Botão cadsatro --------*/
+.botao-cadastrar-protudos {
+  background-color: #85CC7A;
+  color: #000000;
+  padding: 0.70rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: -1rem;
+  font-family: 'Pacifico', cursive;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-top: -47px;
+}
+
+.botao-cadastrar-protudos:hover {
+  background-color: #ffffff;
+  transform: scale(1.03);
+}
+
+.botao-cadastrar-protudos:active {
+  transform: scale(0.98);
+}
+
+/* Exibição de produtos */
+.exibicao-produtos {
+  margin-top: 2rem;
+}
+
+
+
+/* Botão excluir do topo -----------*/
+
+.botao-excluir-topo {
+  background-color: #85CC7A;
+  color: rgb(0, 0, 0);
+  border: 1px solid #000000;
+  font-family: 'Pacifico', cursive;
+}
+
+.botao-excluir-topo:hover {
+  background-color: #ffffff;
+  color:#000000;
+}
+
+.icone-excluir {
+  width: 15px;
+  height: 15px;
+}
+
+/* Botão salvar------------------ */
+.botao-salvar-topo {
+  background-color: #85CC7A;
+  color: rgb(0, 0, 0);
+  border: 1px solid #000000;
+  position: relative;
+  right: -7px;
+}
+
+.botao-salvar-topo:hover {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+}
+
+/* Ícones */
+.icone-excluir,
+.icone-salvar {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* Linha de produto */
+.linha-cadastro {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  background-color: #fff;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.95rem;
+  align-items: center;
+}
+
+.grupo-botoes {
+  grid-column: span 9;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
+
+/* Botões reutilizáveis (editar, excluir, salvar) ---------------- */
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.2rem 0.8rem;
+  font-weight: 500;
+  font-family: 'Pacifico', cursive;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  width: 115px;
+  height: 32px;
+  font-size: 0.7rem;
+  position: relative;
+  right: -520px;
+  top: -27px;
+}
+
+.botao svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Grupo de botões alinhado à direita */
+.grupo-botoes-direita {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  font-family: 'Pacifico', cursive;
+}
+
+/* Botão editar */
+.botao.editar {
+  background-color: #1f1f2e;
+  color: rgb(255, 255, 255);
+ 
+  
+}
+
+.botao.editar:hover {
+  background-color: #ffffff;
+  color: #747474;
+ 
+}
+/* Botão excluir */
+.botao.excluir {
+  background-color: #1f1f2e;
+  color: rgb(255, 255, 255);
+}
+
+.botao.excluir:hover {
+  background-color: #ffffff;
+  color: #747474;
+}
+
+/* Botão salvar */
+.botao.salvar {
+  background-color: #1f1f2e;
+  color: white;
+  font-weight: 600;
+}
+
+.botao.salvar:hover {
+  background-color: #45a049;
+}
+
+
+
+/* h3 --------*/
+.heading-cadastro {
+  font-size: 1.68rem;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+  font-family: 'Pacifico', cursive;
+  background: linear-gradient(to right, #ffffff, #81C784);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+  margin-top: 40px;
+}
+
+
+/* cabecalho-tabela-------*/
+
+.cabecalho-tabela {
+  display: grid;
+  grid-template-columns: 1px 
+  49px /* checkbox */
+  70px  /* ID */
+  80px /* Código */
+  80px /* Nome */
+  250px /* Descrição */
+  60px /* Material */
+  200px /* Cores */
+  119px /*Custo */
+  81px  /* Venda */
+  100px; /* Lucro */
+  gap: 8px;
+  background-color: #1f1f2e;
+  color: white;
+  padding: 12px;
+  border-bottom: 2px solid #444;
+  font-weight: bold;
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: 'Pacifico', cursive;
+  border-radius: 8px 8px 0 0;
+
+  
+
+}
+
+.cabecalho-tabela > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.cabecalho-tabela > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.linha-cadastro {
+  display: grid;
+  grid-template-columns:
+    40px    /* checkbox */
+    140px    /* ID */
+    27px   /* Código */
+    204px   /* Nome */
+    126px   /* Descrição */
+    160px   /* Material */
+    117px   /* Cores */
+    214px   /* Valor Custo */
+    1px   /* Valor Venda */
+    190px   /* Lucro */
+   ;
+
+  gap: 1px;
+  padding: 1px 20px;
+  align-items: center;
+  background-color: #85CC7A;
+  color: #000000;
+  font-size: 0.85rem;
+  font-family: 'Pacifico', cursive;
+  border-bottom: 1px solid #444;
+  transition: background-color 0.2s ease;
+  height: 85px; /* Altura fixa opcional */
+}
+
+
+
+.linha-cadastro:hover {
+  background-color: #6faa66;
+}
+
+/* Estilo os intens */
+.linha-cadastro > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  right: 21px;
+}
+
+/* Estilo para o checkbox */
+.checkbox-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Grupo de botões */
+.grupo-botoes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Botões */
+.botao {
+  padding: 4
+}
+
+/* checkbox ------------------------*/
+.checkbox-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.selecionar-produto {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #85CC7A;
+  border-radius: 4px;
+  background-color: #000;
+  cursor: pointer;
+  position: absolute;
+  transition: background-color 0.3s, border-color 0.3s;
+  left: 16px;
+}
+
+.selecionar-produto:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.selecionar-produto:checked::after {
+  content: '✔';
+  color: #000;
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+/* Padrão @midia -----------------------------------------*/
+
+
+/* =======================
+   MOBILE: até 767px Tela de Login 
+   ======================= */
+@media (max-width: 767px) {
+  
+.box-01 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85CC7A;
+    padding: 1.5rem;
+    border-radius: 2rem;
+    margin: 2rem auto;
+    width: 305px;
+    min-height: 200px; /* nunca fica menor que 300px */
+    height: auto;      /* cresce conforme o conteúdo */
+    box-sizing: border-box;
+    position: relative;
+}
+
+.logo-login {
+    display: flex;
+    justify-content: center; /* centraliza horizontal */
+    margin-bottom: 1rem;     /* afasta do box */
+    position: relative;
+    top: 30px;
+}
+  .logo-login img {
+    max-inline-size: 140px;
+  }
+
+  #loginForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centraliza no meio horizontal */
+  padding-top: 1rem;   /* desce todos os inputs */
+   position: relative;
+  top: 15px;
+}
+
+input.login,
+input.senha {
+  inline-size: 22rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem;
+  background-color: #000000;
+  color: white;
+  border: 1px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+ 
+}
+
+/* Placeholder */
+input.login::placeholder,
+input.senha::placeholder {
+  font-size: 0.8rem;
+  color: #868686;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Quando o campo tem texto digitado */
+input.login:not(:placeholder-shown),
+input.senha:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem; /* aumenta tamanho do texto ao digitar */
+  font-family: 'Arial', sans-serif;
+  border-color: #333;
+  position: relative;
+}
+
+/* Focus */
+input.login:focus,
+input.senha:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem;/* texto ao digitar */
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover */
+input.login:hover,
+input.senha:hover {
+  background-color: #bbb;
+  color: black;
+  border-color: #000000;
+}
+
+/*  Botão Efetuar cadastro */
+  .novo-cadastro{
+    font-size: 13px;
+    text-align: center;
+    margin-block-start: 10px;
+    margin-left: 0;
+    display: block;
+    position: relative;
+    top: -59px;
+    left: -17px;
+    font-family: 'Arial', sans-serif;
+  }
+
+/* Botão recuperar senha*/
+  .recuperacao-senha {
+    background: none;
+    border: none;
+    color: black;
+    font-size: 13px;
+    font-family: 'Arial', sans-serif;
+    cursor: pointer;
+    padding: 0;
+    text-align: right;
+    margin-left: auto; /* Move para a direita */
+    display: block;
+    margin-block-start: -55px; /* Move o botão para cima */
+    position: relative;
+    left: -4px;
+    top: -59px;
+    
+}
+
+/* Botão Entrar */
+.cadastrar-entrar {
+    width: 100%;
+    max-width: none;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    top: -45px;
+  }
+
+  h2 {
+    color:  black;
+    font-family: 'Arial', sans-serif;
+    font-weight: 300;
+    margin-block-end: 0.4rem;
+    font-size: 1.1rem;
+    position: relative;
+    top: 2px;
+  
+  }
+}
+
+
+
+   /* =======================------------------------------------------
+   MOBILE: até 767px - Tela de Cadastro
+   ======================= */
+@media (max-width: 767px) {
+
+  .box-new {
+    width: 305px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85cc7a;
+    padding: 3rem 1.5rem;
+    border-radius: 2rem;
+    margin-top: 1rem;
+    margin-bottom: 5rem;
+    position: relative;
+    top: -10px;
+    left: 6px;
+    height: 533px; 
+  }
+
+.logo-img-cadastro {
+ 
+  max-width: 140px;
+  margin-top: 3rem;
+  position: relative;
+  top: -4px;
+  left: 14px;
+}
+
+  .stylenNome h1 {
+    font-size: 1.1rem;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-bottom: 1rem;
+    position: relative;
+    top: -20px;
+  }
+
+  input.login,
+  input.senha,
+  input.nome,
+  input.email {
+    inline-size: 15rem;
+    block-size: 2.2rem;
+    font-size: 0.7rem;
+    font-family: 'Arial', sans-serif;
+    border-radius: 0.7rem;
+    padding-inline-start: 0.6rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+    top: -45px;
+  }
+  input.login::placeholder,
+  input.senha::placeholder,
+  input.nome::placeholder,
+  input.email::placeholder {
+  font-size: 0.8rem; /* mesmo tamanho */
+  color: #868686;
+  font-family: 'Arial', sans-serif;
+}
+
+  .sou-cadastrado {
+    font-size: 13px;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-top: 10px;
+    margin-left: 0;
+    display: block;
+    position: relative;
+    top: -62px;
+    left: -65.5px;
+  }
+
+  .verificao-cadastrado {
+    font-size: 13px;
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    top: -130px;
+    left: -4px;
+    margin-left: auto;
+    display: block;
+    text-align: right;
+  }
+
+  /* <-- Botão de cadastro */
+  .botao-cadastrar {
+    width: 100%;
+    max-width: none;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    top: -139px;
+    position: relative;
+  }
+}
+
+
+/* =========================================== */
+/* MOBILE: até 767px - Tela de Verificação */
+/* ======================= */
+@media (max-width: 767px) {
+
+  /* Container principal */
+  .box-verificação {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85CC7A;
+    padding: 3rem;
+    border-radius: 2rem;
+    margin: 2rem auto;
+    position: relative;
+    top: -50px;
+    width: 305px;
+    height: 400px; /* cresce conforme conteúdo */
+    box-sizing: border-box;
+  }
+
+  /* Logo da verificação */
+  .logo-verificação img {
+    max-width: 145px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Logo cadeado */
+  .logo-cadeado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+    top: -40px
+  }
+
+  .logo-cadeado .logo {
+    max-width: 36px;
+    height: auto;
+  }
+
+  /* Título */
+  .stylenNome h6 {
+    font-size: 1rem;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-bottom: 1rem;
+    position: relative;
+    top: -20px;
+  }
+
+  /* Input código verificação */
+  .input-codigo-verificacao {
+    inline-size: 9.2rem;
+    block-size: 2.8rem;
+    font-size: 2.3rem; /* mesmo padrão dos inputs login/cadastro */
+    font-family: 'Arial', sans-serif;
+    border-radius: 0.5rem;
+    padding-inline-start: 0.6rem;
+    margin-bottom: 0.8rem;
+    background-color: #ffffff;
+    color: white;
+    border: 1px solid #000;
+    transition: all 0.3s ease;
+    outline: none;
+    position: relative;
+    top: -40px;
+  }
+
+  /* Placeholder */
+  .input-codigo-verificacao::placeholder {
+    font-size: 0.8rem; /* fundo */
+    color: #868686;
+    font-family: 'Arial', sans-serif;
+     position: relative;
+    
+    left: 1px;
+  }
+
+  /* Hover */
+  .input-codigo-verificacao:hover {
+    background-color: #bbb;
+    color: black;
+    border-color: #000;
+  }
+
+  /* Focus */
+  .input-codigo-verificacao:focus {
+    background-color: #fff;
+    color: black;
+    font-size: 2.3rem;/* digitado pelo usuário */
+    font-family: 'Arial', sans-serif;
+    border-color: #333;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.2);
+  }
+
+  /* Mantém branco se tiver conteúdo */
+  .input-codigo-verificacao:not(:placeholder-shown) {
+    background-color: #fff;
+    color: black;
+    border-color: #333;
+  }
+
+  /* Botão validar */
+  .botao-validar {
+   font-size: 14px;
+    text-align: center;
+    margin-block-start: 10px;
+    margin-left: 0;
+    display: block;
+    position: relative;
+    top: 5px;
+    left: -37px;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .botao-validar:hover {
+    background-color: white;
+    color: black;
+    box-shadow: 0 0 0 2px black, 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+
+  .botao-validar:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.4);
+  }
+
+  .botao-validar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* Botão "já tenho cadastro" */
+  .cadastrado-verificao {
+    font-size: 13px;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    display: block;
+    margin-top: 1rem;
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    position: relative;
+    top: -95px;
+  }
+
+  .cadastrado-verificao:hover {
+    color: white;
+  }
+
+}
+
+
+/* ==============================================
+   MOBILE: até 767px - link e-mail
+   ============================================== */
+@media (max-width: 767px) {
+
+  /* Container principal */
+  .reset-box-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85CC7A;
+    padding: 2.5rem;
+    border-radius: 2rem;
+    margin-top: 2rem;
+    margin-bottom: -45px;
+    position: relative;
+    top: -90px;
+    left: 6px;
+    width: 305px;
+    height: 400px;
+  }
+
+  /* Logo */
+  .logo-reset-senha .logo-img-reset-senha {
+    max-width: 140px;
+    margin-top: 3rem;
+    position: relative;
+    top: -145px;
+    left: 14px;
+  }
+
+  /* === Logo  Email=== */
+.logo-email {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 15px; /* ajuste para centralizar verticalmente */
+  left: -9px;
+}
+
+.logo-img-email {
+  max-width: 65px;
+  height: auto;
+}
+
+  /* Título */
+  .reset-title h1 {
+    font-size: 1rem;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-bottom: 1.1rem;
+    position: relative;
+    top: 5px;
+  }
+
+  /* Campo de email */
+  .reset-input {
+    inline-size: 13.4rem;
+    block-size: 2.2rem;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.8rem;
+    border-radius: 0.7rem;
+    padding-inline-start: 0.6rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+    top: 16px;
+  }
+
+    /* Botão voltar login */
+  .sou-cadastrado-redefinir-senha {
+    font-size: 13px;
+    margin-top: 10px;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    display: block;
+    position: relative;
+    top: 3px;
+  }
+
+  /* Botão Enviar Link */
+  .reset-button {
+    width: 100%;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    position: relative;
+    top: -5px;
+    left: 2px;
+  }
+
+
+
+  /* ===========================================
+   MOBILE: até 767px - Tela RedefinirNova Senha
+   ==============================================*/
+@media (max-width: 767px) {
+
+
+    /* Logo */
+  .logo-cadastro-nova .logo-img-cadastro-nova {
+    max-width: 140px;
+    margin-top: 3rem;
+    position: relative;
+    top: -160px;
+    left: 14px;
+  }
+
+  
+/* === Logo password 1 === */
+.logo-password-confirmar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 17px; /* mesma lógica do top da primeira logo */
+  left: -1px;
+}
+
+.logo-img-password-confirmar {
+  max-width: 26px;
+  height: auto;
+}
+
+
+/* === Logo password 2 === */
+.logo-password {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 53px;
+  left: -1px;
+  
+}
+
+.logo-img-password {
+  max-width: 26px;
+  height: auto;
+}
+
+
+/* === Logo escrita  3   === */
+.logo-escrita-nova {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  top: 120px;
+  left: 0px;
+}
+
+.logo-img-escrita-nova {
+  max-width: 99px;
+  height: auto;
+}
+
+  /* Container principal */
+  .box-new-nova {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #85CC7A;
+    padding: 2.5rem;
+    border-radius: 2rem;
+    margin-top: -6rem;
+    position: relative;
+    top: 30px;
+    left: 6px;
+    width: 305px;
+    height: 417px;
+  }
+
+  /* Título */
+  .stylenNome-nova h1 {
+    font-size: 1rem;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    position: relative;
+    top: 3px;
+    text-transform: uppercase;
+  }
+
+
+  /* Botão Redefinir Senha */
+  .botao-cadastrar-novo {
+    width: 100%;
+    max-width: none;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    position: relative;
+    top: -50px;
+    transition: background-color 0.3s ease;
+  }
+
+  .botao-cadastrar-novo:hover {
+    background-color: #ffffff;
+  }
+}
+
+.input-email-novo {
+  inline-size: 15rem;
+  block-size: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline-start: 0.6rem;
+  font-size: 0.9rem; /* tamanho do placeholder */
+  font-family: 'Arial', sans-serif;
+  background-color: #000000;
+  color: black;       /* texto digitado ficará preto */
+  border: 1px solid #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  margin-bottom: 2.1rem; /* aumentei de 0.8rem para 1.5rem */
+  position: relative;
+  top: -67px;
+}
+
+/* Placeholder */
+.input-email-novo::placeholder {
+  font-size: 0.8rem;
+  font-family: 'Arial', sans-serif;
+  color: #868686;
+}
+
+/* Quando o campo tem texto digitado */
+.input-email-novo:not(:placeholder-shown) {
+  background-color: #fff;
+  color: black;
+  font-size: 1rem; /* aumenta tamanho do texto ao digitar */
+  border-color: #333;
+}
+
+/* Hover */
+.input-email-novo:hover {
+  background-color: #bbb;
+  border-color: #000000;
+}
+
+/* Focus */
+.input-email-novo:focus {
+  background-color: #fff;
+  color: black;
+  font-size: 1.1rem;
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+  
+}
+
+
+/* ======================= */
+/* MOBILE: até 767px - Página de Sucesso */
+/* ======================= */
+@media (max-width: 767px) {
+
+  /* Container principal */
+  .box-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #85CC7A;
+    padding: 2rem 1.5rem;   /* reduz padding horizontal */
+    width: 90%;             /* ocupa quase toda a tela */
+    max-width: 345px;       /* limita largura */
+    height: 380px;           /* cresce conforme conteúdo */
+    border-radius: 2rem;
+    margin: 2rem auto;
+    position: relative;
+    top: -50px;
+    box-sizing: border-box;
+  }
+
+  /* Logo principal */
+  .logo-sucesso {
+    margin: 0 auto 1rem auto;
+    padding: 0;
+    position: relative;
+    top: -20px;
+    left: 0;
+  }
+
+  .logo-sucesso img,
+  .logo-img-sucesso {
+    max-width: 165px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Logo Dinossauro */
+  .logo-escrita-dinossauro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: -20;
+    left: 0;
+    margin-bottom: 1rem;
+  }
+
+  .logo-img-escrita-dinossauro {
+    max-width: 50px;
+    height: auto;
+  }
+
+  /* Título e textos */
+  .titulo-sucesso h2,
+  .sucesso h2 {
+    font-size: 1rem;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    color: #000;
+    position: relative;
+    top: -25px;
+    left: 0;
+    margin: 0.5rem 0;
+  }
+
+  .centralizar {
+    text-align: center;
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+
+  /* Container sucesso interno */
+  .sucesso {
+    padding: 3rem 2rem;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 1rem;
+    margin: 1rem auto;
+    top: 0;
+  }
+
+  /* Botão sucesso */
+  .botao-sucesso {
+    width: 100%;
+    max-width: 200px;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+    padding: 10px;
+    position: relative;
+    top: 2;
+    margin: 1rem auto;
+  }
+
+  .botao-sucesso:hover {
+    background-color: white;
+    color: black;
+    box-shadow: 0 0 0 2px black;
+  }
+
+  .botao-sucesso:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.4);
+  }
+}

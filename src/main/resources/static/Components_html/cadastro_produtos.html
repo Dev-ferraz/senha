@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Produtos - API_Workspace</title>
+
+  <link rel="stylesheet" href="/Components_style_css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="/Components_Js/cadastro_produtos.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabeçalho fixo -->
+  <div class="sticky-header">
+    <div class="header-container">
+      <img src="/Components_imgs_site/logo.escrita.svg" alt="Logo da empresa" class="logo-escrita">
+      <span class="logout-icon-wrapper" onclick="voltarParaHome()" title="Voltar para Home">
+        <svg class="logout-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.removeItem("token");
+      window.location.href = "/Components_html/login.html";
+    }
+
+    function voltarParaHome() {
+      window.location.href = "http://localhost:8080/Components_html/home_page.html";
+    }
+  </script>
+
+
+  <h3 class="heading-cadastro">Cadastro De Produtos</h3>
+
+
+  <div class="bloco-logo">
+    <div class="bloco-formulario">
+      <div class="cartao-cadastro">
+        <form id="formCadastroProduto" class="form-produto">
+          <div class="linha-campos">
+
+            
+            <div class="campo">
+              <label for="codigo" class="rotulo">Código</label>
+              <input type="text" id="codigo" name="codigo" class="entrada">
+            </div>
+  
+            <div class="campo">
+              <label for="nome" class="rotulo">Nome</label>
+              <input type="text" id="nome" name="nome" required class="entrada" >
+            </div>
+  
+            <div class="campo">
+              <label for="descricao-material" class="rotulo">Descrição</label>
+              <textarea id="descricao-material" name="descricao-material" rows="2" 
+              class="entrada-texto" placeholder="cl01 - md-black - 17cm"></textarea>
+            </div>
+            
+  
+            <div class="campo">
+              <label for="material" class="rotulo">Material</label>
+              <input type="text" id="material" name="material" class="entrada" required />
+            </div>
+  
+            <div class="campo">
+              <label for="cor" class="rotulo">Cores</label>
+              <input type="text" id="cor" name="cor" required class="entrada" />
+            </div>
+  
+            <div class="campo">
+              <label for="valorCusto" class="rotulo">Valor Custo</label>
+              <input type="number" id="valorCusto" name="valorCusto" step="0.01" required class="entrada">
+            </div>
+  
+            <div class="campo">
+              <label for="valorVenda" class="rotulo">Valor Venda</label>
+              <input type="number" id="valorVenda" name="valorVenda" step="0.01" required class="entrada">
+            </div>
+  
+            <div class="campo">
+              <label for="lucro" class="rotulo">Lucro</label>
+              <input type="number" id="lucro" name="lucro" step="0.01" readonly class="entrada">
+            </div>
+          </div>
+  
+          <div class="botoes-cadastro-protudos">
+            <button type="submit" class="botao-cadastrar-protudos">Cadastrar</button>
+          </div>
+          
+
+          
+  
+        <div class="bloco-formulario exibicao-produtos">
+          <div class="cartao-cadastro">
+            <button class="botao-excluir-topo">
+              <!-- Ícone -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="icone-excluir" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+              </svg>
+              Excluir
+            </button>
+            
+            <button class="botao-salvar-topo">
+              <!-- Novo Ícone -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="icone-salvar" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Salvar
+            </button>
+            
+            
+          </div>
+
+          
+  
+
+
+     
+<!-- Cabeçalho -->
+<div class="cabecalho-tabela">
+  <div></div> <!-- espaço para botão de excluir em massa, por exemplo -->
+  <div>checkbox</div>
+  <div>ID</div>
+  <div>Código</div>
+  <div>Nome</div>
+  <div>Descrição</div>
+  <div>Material</div>
+  <div>Cores</div>
+  <div>Custo</div>
+  <div>Venda</div>
+  <div>Lucro</div>
+</div>
+
+
+<!-- Linha de cadastro -->
+<div class="linha-cadastro">
+  <div class="checkbox-container">
+    <input type="checkbox" class="selecionar-produto" data-id="1" />
+  </div>
+  <div>1</div>
+  <div>md01</div>
+  <div>Homem Aranha </div>
+  <div>cl01 md-black 17cm</div>
+  <div>PLA</div>
+  <div>Preto, Azul, Branco...</div>
+  <div> 00,00</div>
+  <div> 00,00</div>
+  <div> 00,00</div>
+  <div class="grupo-botoes">
+    <button class="botao editar">
+      <!-- Ícone editar -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
+      </svg>
+      Editar
+    </button>
+    <button class="botao excluir">
+      <!-- Ícone excluir -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+      </svg>
+      Excluir
+    </button>
+  </div>
+</div>
+
+
+
+
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 2000,
+      disable: 'mobile'
+    });
+  </script>
+
+</body>
+</html>

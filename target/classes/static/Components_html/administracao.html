@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Produtos - API_Workspace</title>
+
+  <link rel="stylesheet" href="/Components_style_css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="/Components_Js/cadastro_produtos.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabeçalho fixo -->
+  <div class="sticky-header">
+    <div class="header-container">
+      <img src="/Components_imgs_site/logo.escrita.svg" alt="Logo da empresa" class="logo-escrita">
+      <span class="logout-icon-wrapper" onclick="voltarParaHome()" title="Voltar para Home">
+        <svg class="logout-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.removeItem("token");
+      window.location.href = "/Components_html/login.html";
+    }
+
+    function voltarParaHome() {
+      window.location.href = "http://localhost:8080/Components_html/home_page.html";
+    }
+  </script>
+
+
+  <h3 class="heading-cadastro">Administrativo</h3>

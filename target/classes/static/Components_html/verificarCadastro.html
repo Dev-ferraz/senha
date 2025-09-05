@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Components_style_css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="/Components_Js/verificarCadastro.js" defer></script>
+
+    <title>Pagina API_VerificarCadastro</title>
+</head>
+<body>
+    <div class="logo-verificação">
+        <img src="/Components_imgs_site/logo.mania_a3d.svg" alt="Logo da empresa" class="logo" data-aos="zoom-in-down">
+    </div>
+    
+    <div class="box-verificação" data-aos="fade-down">
+        <div class="stylenNome" data-aos="zoom-out">
+            <h6>VERIFICAR CADASTRO</h6>
+        </div>
+
+        
+
+        <form id="validarForm">
+    <input 
+        type="text" 
+        id="codigo" 
+        class="input-codigo-verificacao texto-digitado" 
+        name="codigo" 
+        placeholder="Código de verificação:" 
+        required
+    >
+    <div class="logo-cadeado">
+    <img src="/Components_imgs_site/cadeado.svg" alt="Ícone de cadeado" class="logo" data-aos="zoom-out">
+    </div>
+
+    <button type="submit" class="botao-validar">Validar</button>
+   </form>
+
+       <button type="button" class="cadastrado-verificao" onclick="window.location.href='/Components_html/new_cadastro.html'">
+           Realizar cadastro!
+        </button>
+
+        </div>
+    
+        
+
+
+
+
+    <!-- Biblioteca JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Inicialização do AOS -->
+    <script>
+        AOS.init({
+            duration: 2000, 
+            disable: 'mobile'
+        });
+
+        // Captura do evento de envio do formulário
+        document.getElementById('validarForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); // Impede o envio padrão do formulário
+            const codigo = document.getElementById('codigo').value.trim(); // Obtém o valor do campo de código
+
+            if (!codigo) {
+                alert("Por favor, insira o código de verificação.");
+                return;
+            }
+
+            const token = localStorage.getItem("authToken"); // Se o token for armazenado no localStorage (ajuste conforme necessário)
+
+            try {
+                const response = await fetch(`http://localhost:8080/usuario/verificarCadastro/${encodeURIComponent(codigo)}`, {
+                    method: 'GET',
+                    headers: {
+                        "Authorization": `Bearer ${token}`,  // Adiciona o token de autenticação
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (response.ok) {
+                    alert("Código validado com sucesso! Você será redirecionado ao login.");
+                    window.location.href = 'http://localhost:8080/Components_html/login.html'; // Redireciona para a página de login
+                } else {
+                    alert("Código inválido. Tente novamente.");
+                }
+            } catch (error) {
+                alert("Erro ao validar o código. Tente novamente.");
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>

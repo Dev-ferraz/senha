@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/Components_style_css/style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <title>Redefinir Senha</title>
+</head>
+<body>
+
+  <div class="logo-cadastro-nova">
+    <img src="/Components_imgs_site/logo.mania_a3d.svg" alt="Logo da empresa" class="logo-img-cadastro-nova" data-aos="zoom-in-down" />
+  </div>
+
+  <div class="box-new-nova" data-aos="fade-down">
+    <div class="stylenNome-nova" data-aos="zoom-out">
+      <h1>CRIAR NOVA SENHA</h1>
+    </div>
+
+    <!-- Ícones ilustrativos -->
+    <div class="logo-password-confirmar" data-aos="">
+      <img src="/Components_imgs_site/password-confirmar.svg" 
+           alt="Ícone de confirmação de senha" 
+           class="logo-img-password-confirmar" />
+    </div>
+
+    <div class="logo-password" data-aos="">
+      <img src="/Components_imgs_site/password.svg" 
+           alt="Ícone de senha" 
+           class="logo-img-password" />
+    </div>
+
+    <div class="logo-escrita-nova" data-aos="zoom-out">
+      <img src="/Components_imgs_site/logo.escrita.svg" 
+           alt="Logo da empresa" 
+           class="logo-img-escrita-nova" />
+    </div>
+
+    <form id="form-redefinir-senha-nova">
+
+      <!-- Nova senha -->
+      <div class="input-senha-container">
+        <input
+          type="password"
+          id="nova-senha-novo"
+          class="input-email-novo"
+          name="novaSenha"
+          placeholder="Nova senha:"
+          required
+        />
+        <span class="toggle-senha" data-target="nova-senha-novo">
+          <i class="bi bi-eye-fill"></i>
+        </span>
+      </div>
+
+      <!-- Confirmar nova senha -->
+      <div class="input-senha-container">
+        <input
+          type="password"
+          id="confirmar-senha-novo"
+          class="input-email-novo"
+          name="confirmarSenha"
+          placeholder="Confirme a nova senha:"
+          required
+        />
+        <span class="toggle-senha" data-target="confirmar-senha-novo">
+          <i class="bi bi-eye-fill"></i>
+        </span>
+      </div>
+
+      <!-- Botão -->
+      <button type="submit" class="botao-cadastrar-novo">
+        Redefinir senha
+      </button>
+    </form>
+  </div>
+
+  <!-- Biblioteca JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 2000, disable: 'mobile' });
+  </script>
+
+  <!-- Script redefinir senha -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("form-redefinir-senha-nova");
+      const token = new URLSearchParams(window.location.search).get("token");
+
+      // --- Toggle de senha ---
+      document.querySelectorAll(".toggle-senha").forEach(toggle => {
+        toggle.addEventListener("click", () => {
+          const inputId = toggle.dataset.target;
+          const input = document.getElementById(inputId);
+          const icone = toggle.querySelector("i");
+
+          if (input.type === "password") {
+            input.type = "text";
+            icone.classList.remove("bi-eye-fill");
+            icone.classList.add("bi-eye-slash-fill");
+          } else {
+            input.type = "password";
+            icone.classList.remove("bi-eye-slash-fill");
+            icone.classList.add("bi-eye-fill");
+          }
+        });
+      });
+
+      // --- Submit do formulário ---
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const novaSenha = document.getElementById("nova-senha-novo").value.trim();
+        const confirmarSenha = document.getElementById("confirmar-senha-novo").value.trim();
+
+        if (!novaSenha || !confirmarSenha) {
+          alert("Preencha todos os campos.");
+          return;
+        }
+
+        if (novaSenha !== confirmarSenha) {
+          alert("As senhas não coincidem.");
+          return;
+        }
+
+        if (!token) {
+          alert("Token não encontrado. Verifique o link enviado por e-mail.");
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:8080/usuario/redefinir-senha", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token, novaSenha }),
+          });
+
+          const textoResposta = await response.text();
+
+          if (response.ok) {
+            alert(textoResposta);
+            window.location.href = "/Components_html/sucesso_no_cadastro.html";
+          } else {
+            alert("Erro ao redefinir senha: " + textoResposta);
+          }
+        } catch (error) {
+          alert("Erro de conexão. Tente novamente mais tarde.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
